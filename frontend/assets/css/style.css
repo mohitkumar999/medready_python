@@ -1,0 +1,83 @@
+/* ===== GLOBAL APPLE-STYLE TYPOGRAPHY ===== */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+}
+
+/* Give inputs that smooth Apple-like feel */
+input, select, button {
+    font-family: inherit;
+    transition: all 0.2s ease-in-out;
+}
+
+/* ===== PRINT AREA (Shared) ===== */
+.print-container {
+    width: 190mm;
+    min-height: 277mm;
+    background: white;
+    padding: 10mm;
+    margin: auto;
+    box-sizing: border-box;
+    position: relative;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* HEADER */
+.header {
+    display: grid;
+    grid-template-columns: 30mm auto 30mm;
+    align-items: center;
+    border-bottom: 2px solid black;
+    padding-bottom: 4mm;
+    margin-bottom: 4mm;
+}
+.logo { width: 26mm; height: 26mm; object-fit: contain; }
+.auto-logo {
+    width: 24mm; height: 24mm; background-color: #2563eb; color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 24px; border: 2px solid #1e40af;
+}
+.hospitalInfo { text-align: center; }
+.hospitalInfo h1 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+.hospitalInfo p { font-size: 11px; margin: 1px 0; font-weight: 500; }
+.qrBox { display: flex; justify-content: flex-end; }
+
+/* TITLE & GRID */
+.billTitle { text-align: center; font-weight: bold; border-top: 1px solid black; border-bottom: 1px solid black; padding: 4px; margin-bottom: 6px; }
+.infoGrid { display: grid; grid-template-columns: 1fr 1fr; row-gap: 5px; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+table th, table td { border: 1px solid black; padding: 5px; text-align: center; }
+table th { background: #eee; font-weight: 600; }
+.text-left { text-align: left; }
+
+/* AMOUNT & FOOTER */
+.amountSection { margin-top: 8px; font-size: 13px; line-height: 1.6; }
+.words { font-style: italic; font-weight: 600; margin-top: 4px; }
+.footer { margin-top: 50px; display: flex; justify-content: space-between; font-size: 12px; align-items: flex-end; }
+.sign-box { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.signature-img { height: 30px; object-fit: contain; }
+
+/* RX SPECIFIC STYLES */
+.rx-symbol { font-size: 32px; font-weight: bold; font-family: serif; margin-top: 10px; margin-bottom: 10px; }
+.rx-list { margin-bottom: 20px; }
+.rx-item { margin-bottom: 8px; font-size: 14px; }
+.rx-item-name { font-weight: 700; }
+.rx-item-details { margin-left: 15px; font-size: 13px; color: #444; }
+
+/* Hide scrollbar for tabs navigation */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ===== PRINT SETTINGS ===== */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+    body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+    .preview-pane { width: 100% !important; padding: 0 !important; overflow: visible !important; }
+    .preview-pane > div { box-shadow: none !important; padding: 0 !important; }
+    .print-container { width: 190mm !important; margin: 0 auto !important; padding: 0 !important; }
+}

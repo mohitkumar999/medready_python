@@ -1,0 +1,29 @@
+<div class="flex flex-1 overflow-hidden w-full h-full bg-gray-50">
+    
+    <div class="w-1/3 bg-white border-r border-gray-200 p-6 overflow-y-auto shadow-sm z-10">
+        <h2 class="text-xl font-extrabold text-gray-800 mb-6">Patient EMR Search</h2>
+        
+        <div class="mb-6">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Search by UHID / Name</label>
+            <div class="flex gap-2">
+                <input id="emrSearchInput" onkeypress="if(event.key === 'Enter') searchEMR()" placeholder="e.g. 1001 or Rahul" class="border border-gray-300 p-3 rounded-xl w-full focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
+                <button onclick="searchEMR()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 rounded-xl shadow-md transition-transform active:scale-95">🔍</button>
+            </div>
+        </div>
+
+        <div id="emrPatientHeader" class="hidden bg-indigo-50 border border-indigo-100 rounded-xl p-5 mb-4">
+            <p class="text-xs font-bold text-indigo-500 uppercase mb-1">UHID: <span id="emrUhidDisplay"></span></p>
+            <h3 class="text-lg font-bold text-indigo-900" id="emrNameDisplay">Patient Name</h3>
+        </div>
+        
+        <p class="text-sm text-gray-500 italic text-center mt-10" id="emrStatusMsg">Enter a UHID or Name to pull up records.</p>
+    </div>
+
+    <div class="flex-1 p-8 overflow-y-auto relative">
+        <div class="max-w-3xl mx-auto">
+            <h3 class="text-2xl font-bold text-gray-800 mb-8 border-b pb-4">Medical Timeline</h3>
+            <div id="emrTimelineFeed" class="space-y-6">
+                </div>
+        </div>
+    </div>
+</div>

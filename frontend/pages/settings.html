@@ -1,0 +1,195 @@
+<div class="w-full h-full flex flex-col p-4 md:p-6 bg-gray-50">
+    <div class="bg-white flex-1 w-full rounded-2xl shadow-xl border border-gray-200 flex flex-col overflow-hidden">
+        
+        <div class="flex border-b border-gray-200 bg-gray-50 overflow-x-auto no-scrollbar">
+            <button onclick="switchSettingsTab('tab-hospital')" id="btn-tab-hospital" class="settings-tab-btn px-6 py-4 font-bold text-blue-600 border-b-[3px] border-blue-600 outline-none whitespace-nowrap transition-all">🏥 Hospital Profile</button>
+            <button onclick="switchSettingsTab('tab-doctors')" id="btn-tab-doctors" class="settings-tab-btn px-6 py-4 font-bold text-gray-500 border-b-[3px] border-transparent hover:text-blue-600 outline-none whitespace-nowrap transition-all">👨‍⚕️ Doctors</button>
+            <button onclick="switchSettingsTab('tab-services')" id="btn-tab-services" class="settings-tab-btn px-6 py-4 font-bold text-gray-500 border-b-[3px] border-transparent hover:text-blue-600 outline-none whitespace-nowrap transition-all">💳 Services</button>
+            <button onclick="switchSettingsTab('tab-complaints')" id="btn-tab-complaints" class="settings-tab-btn px-6 py-4 font-bold text-gray-500 border-b-[3px] border-transparent hover:text-blue-600 outline-none whitespace-nowrap transition-all">🗣️ Complaints</button>
+            <button onclick="switchSettingsTab('tab-diagnoses')" id="btn-tab-diagnoses" class="settings-tab-btn px-6 py-4 font-bold text-gray-500 border-b-[3px] border-transparent hover:text-blue-600 outline-none whitespace-nowrap transition-all">📋 Diagnoses</button>
+            <button onclick="switchSettingsTab('tab-medicines')" id="btn-tab-medicines" class="settings-tab-btn px-6 py-4 font-bold text-gray-500 border-b-[3px] border-transparent hover:text-blue-600 outline-none whitespace-nowrap transition-all">💊 Medicines</button>
+            <button onclick="switchSettingsTab('tab-investigations')" id="btn-tab-investigations" class="settings-tab-btn px-6 py-4 font-bold text-gray-500 border-b-[3px] border-transparent hover:text-blue-600 outline-none whitespace-nowrap transition-all">🧪 Investigations</button>
+            
+            <button onclick="switchSettingsTab('tab-backup')" id="btn-tab-backup" class="settings-tab-btn px-6 py-4 font-bold text-red-600 border-b-[3px] border-transparent hover:text-red-800 outline-none whitespace-nowrap transition-all ml-auto">💾 Backup & Restore</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 md:p-8 relative">
+            
+            <div id="tab-hospital" class="settings-pane block max-w-6xl mx-auto">
+                <h2 class="text-2xl font-extrabold mb-8 text-gray-800 tracking-tight">Hospital Details & Printing</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Hospital Name</label>
+                        <input id="setHospitalName" class="w-full border border-gray-300 p-3 rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Phone Number</label>
+                        <input id="setPhone" class="w-full border border-gray-300 p-3 rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all font-semibold">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Address Line 1</label>
+                        <input id="setAddress1" class="w-full border border-gray-300 p-3 rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all font-semibold">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Address Line 2 (City, State)</label>
+                        <input id="setAddress2" class="w-full border border-gray-300 p-3 rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all font-semibold">
+                    </div>
+                    
+                    <div class="p-5 border border-gray-200 rounded-xl bg-gray-50 shadow-sm">
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Hospital Logo (Small JPG/PNG)</label>
+                        <input type="file" id="setLogoFile" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 transition-all cursor-pointer">
+                    </div>
+                    <div class="p-5 border border-gray-200 rounded-xl bg-gray-50 shadow-sm">
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Authorized Signature (Small PNG transparent)</label>
+                        <input type="file" id="setSignatureFile" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 transition-all cursor-pointer">
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 mt-10">
+                    <button onclick="saveSettings()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl transition-transform transform hover:-translate-y-0.5 shadow-lg">Save Hospital Settings</button>
+                    <button onclick="clearSettings()" class="bg-red-50 hover:bg-red-100 text-red-600 font-bold py-3 px-8 rounded-xl transition-colors border border-red-200">Reset Defaults</button>
+                </div>
+                <p id="saveMessage" class="text-green-600 font-bold mt-4 hidden">✅ Settings Saved Successfully!</p>
+            </div>
+
+            <div id="tab-doctors" class="settings-pane hidden h-full flex flex-col">
+                <h2 class="text-xl font-extrabold mb-4 text-indigo-800">Manage Doctors & Departments</h2>
+                <div class="grid grid-cols-12 gap-4 mb-6">
+                    <input id="newDocName" placeholder="Doctor Name" class="col-span-5 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
+                    <input id="newDocDept" placeholder="Department" class="col-span-5 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
+                    <button id="btnSaveDoc" onclick="addMasterDoctor()" class="col-span-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md transition-transform active:scale-95">Add Doctor</button>
+                </div>
+                <div class="flex-1 border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+                    <table class="w-full text-left text-sm h-full flex flex-col">
+                        <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider text-xs font-bold border-b border-gray-200 table w-full table-fixed">
+                            <tr><th class="p-4 w-5/12">Name</th><th class="p-4 w-5/12">Department</th><th class="p-4 w-2/12 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="masterDocsTableBody" class="block flex-1 overflow-y-auto w-full">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-services" class="settings-pane hidden h-full flex flex-col">
+                <h2 class="text-xl font-extrabold mb-4 text-blue-800">Manage Billing Services</h2>
+                <div class="grid grid-cols-12 gap-4 mb-6">
+                    <input id="newServName" placeholder="Service Name" class="col-span-7 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-medium">
+                    <input id="newServRate" type="number" placeholder="Default Rate (₹)" class="col-span-3 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-medium">
+                    <button id="btnSaveServ" onclick="addMasterService()" class="col-span-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-md transition-transform active:scale-95">Add Service</button>
+                </div>
+                <div class="flex-1 border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+                    <table class="w-full text-left text-sm h-full flex flex-col">
+                        <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider text-xs font-bold border-b border-gray-200 table w-full table-fixed">
+                            <tr><th class="p-4 w-7/12">Service</th><th class="p-4 w-3/12">Default Rate</th><th class="p-4 w-2/12 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="masterServsTableBody" class="block flex-1 overflow-y-auto w-full"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-complaints" class="settings-pane hidden h-full flex flex-col">
+                <h2 class="text-xl font-extrabold mb-4 text-orange-800">Manage Chief Complaints (C/O)</h2>
+                <div class="grid grid-cols-12 gap-4 mb-6">
+                    <input id="newCompName" placeholder="Complaint (e.g. Fever for 3 days)" class="col-span-10 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none font-medium">
+                    <button id="btnSaveComp" onclick="addMasterComplaint()" class="col-span-2 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-xl shadow-md transition-transform active:scale-95">Add</button>
+                </div>
+                <div class="flex-1 border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+                    <table class="w-full text-left text-sm h-full flex flex-col">
+                        <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider text-xs font-bold border-b border-gray-200 table w-full table-fixed">
+                            <tr><th class="p-4 w-10/12">Complaint</th><th class="p-4 w-2/12 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="masterCompsTableBody" class="block flex-1 overflow-y-auto w-full"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-diagnoses" class="settings-pane hidden h-full flex flex-col">
+                <h2 class="text-xl font-extrabold mb-4 text-purple-800">Manage Diagnoses</h2>
+                <div class="grid grid-cols-12 gap-4 mb-6">
+                    <input id="newDiagName" placeholder="Diagnosis (e.g. Viral Fever, Hypertension)" class="col-span-10 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none font-medium">
+                    <button id="btnSaveDiag" onclick="addMasterDiagnosis()" class="col-span-2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl shadow-md transition-transform active:scale-95">Add</button>
+                </div>
+                <div class="flex-1 border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+                    <table class="w-full text-left text-sm h-full flex flex-col">
+                        <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider text-xs font-bold border-b border-gray-200 table w-full table-fixed">
+                            <tr><th class="p-4 w-10/12">Diagnosis</th><th class="p-4 w-2/12 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="masterDiagsTableBody" class="block flex-1 overflow-y-auto w-full"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-medicines" class="settings-pane hidden h-full flex flex-col">
+                <h2 class="text-xl font-extrabold mb-4 text-green-800">Manage Prescription Medicines</h2>
+                <div class="grid grid-cols-12 gap-4 mb-6">
+                    <input id="newMedName" placeholder="Medicine Name (e.g. Paracetamol 500mg)" class="col-span-10 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-green-500 outline-none font-medium">
+                    <button id="btnSaveMed" onclick="addMasterMedicine()" class="col-span-2 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl shadow-md transition-transform active:scale-95">Add</button>
+                </div>
+                <div class="flex-1 border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+                    <table class="w-full text-left text-sm h-full flex flex-col">
+                        <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider text-xs font-bold border-b border-gray-200 table w-full table-fixed">
+                            <tr><th class="p-4 w-10/12">Medicine Name</th><th class="p-4 w-2/12 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="masterMedsTableBody" class="block flex-1 overflow-y-auto w-full"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-investigations" class="settings-pane hidden h-full flex flex-col">
+                <h2 class="text-xl font-extrabold mb-4 text-yellow-700">Manage Advised Investigations</h2>
+                <div class="grid grid-cols-12 gap-4 mb-6">
+                    <input id="newInvName" placeholder="Test / Scan Name (e.g. Complete Blood Count)" class="col-span-10 border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-yellow-500 outline-none font-medium">
+                    <button id="btnSaveInv" onclick="addMasterInvestigation()" class="col-span-2 bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 rounded-xl shadow-md transition-transform active:scale-95">Add</button>
+                </div>
+                <div class="flex-1 border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+                    <table class="w-full text-left text-sm h-full flex flex-col">
+                        <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider text-xs font-bold border-b border-gray-200 table w-full table-fixed">
+                            <tr><th class="p-4 w-10/12">Test / Scan Name</th><th class="p-4 w-2/12 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="masterInvsTableBody" class="block flex-1 overflow-y-auto w-full"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-backup" class="settings-pane hidden w-full h-full">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 h-full items-start">
+                    
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-8 shadow-sm">
+                        <div class="text-4xl mb-4">⬇️</div>
+                        <h2 class="text-2xl font-extrabold mb-2 text-blue-900">Download Data Backup</h2>
+                        <p class="text-sm text-blue-700 mb-8 leading-relaxed">
+                            Click below to download a safe copy of your entire database (Bills, Patients, Settings, and Lists). It is highly recommended to save this file to a USB drive or Google Drive at the end of every week.
+                        </p>
+                        <button onclick="downloadBackup()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-transform transform hover:-translate-y-1">
+                            Download Backup File (.db)
+                        </button>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-red-50 to-orange-50 border border-red-200 rounded-2xl p-8 shadow-sm">
+                        <div class="text-4xl mb-4">⚠️</div>
+                        <h2 class="text-2xl font-extrabold mb-2 text-red-900">Restore Data from Backup</h2>
+                        <p class="text-sm text-red-700 mb-8 leading-relaxed">
+                            Upload a previously saved <b>aryavart_backup.db</b> file to recover your data.<br>
+                            <span class="font-bold underline">WARNING:</span> This will permanently overwrite and replace all current data on the server!
+                        </p>
+                        
+                        <div class="flex flex-col gap-4">
+                            <input type="file" id="restoreFile" accept=".db" class="w-full border border-red-300 p-3 rounded-xl bg-white shadow-inner file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 cursor-pointer">
+                            <button onclick="uploadRestore()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-transform transform hover:-translate-y-1">
+                                Restore Data Now
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Ensures tables maintain layout dynamically */
+    .table-fixed { table-layout: fixed; }
+</style>

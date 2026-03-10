@@ -1,0 +1,58 @@
+<div class="w-full h-full flex flex-col p-4 md:p-6 bg-gray-50">
+    <div class="bg-white flex-1 w-full rounded-2xl shadow-xl border border-gray-200 flex flex-col overflow-hidden">
+        
+        <div class="p-6 border-b border-gray-100 bg-white">
+            <h2 class="text-2xl font-extrabold text-gray-800 tracking-tight">Patient & Billing History</h2>
+            <p class="text-sm text-gray-500 font-medium mt-1">View, search, and manage past records</p>
+        </div>
+
+        <div class="p-4 bg-gray-50 border-b border-gray-200 flex flex-col xl:flex-row gap-4 justify-between items-center z-10">
+            
+            <div class="relative w-full xl:w-1/3">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <span class="text-gray-400 text-lg">🔍</span>
+                </div>
+                <input type="text" id="historySearch" oninput="applyHistoryFilters()" placeholder="Search by Name, Bill No, Token, or UHID..." class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition-all font-medium text-sm shadow-sm">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 w-full xl:w-auto justify-end">
+                <div class="flex bg-gray-200 p-1 rounded-xl shadow-inner">
+                    <button onclick="setHistoryTimeFilter('all')" id="btn-hist-all" class="hist-time-btn px-4 py-2 rounded-lg text-sm font-bold bg-white text-gray-800 shadow-sm transition-all">All Time</button>
+                    <button onclick="setHistoryTimeFilter('today')" id="btn-hist-today" class="hist-time-btn px-4 py-2 rounded-lg text-sm font-bold text-gray-500 hover:text-gray-700 transition-all">Today</button>
+                    <button onclick="setHistoryTimeFilter('week')" id="btn-hist-week" class="hist-time-btn px-4 py-2 rounded-lg text-sm font-bold text-gray-500 hover:text-gray-700 transition-all">Week</button>
+                    <button onclick="setHistoryTimeFilter('month')" id="btn-hist-month" class="hist-time-btn px-4 py-2 rounded-lg text-sm font-bold text-gray-500 hover:text-gray-700 transition-all">Month</button>
+                    <button onclick="setHistoryTimeFilter('year')" id="btn-hist-year" class="hist-time-btn px-4 py-2 rounded-lg text-sm font-bold text-gray-500 hover:text-gray-700 transition-all">Year</button>
+                </div>
+                
+                <span class="text-gray-300 font-bold hidden md:inline text-xl">|</span>
+                
+                <input type="date" id="historyDateFilter" onchange="setHistoryTimeFilter('custom')" class="border border-gray-300 py-2.5 px-4 rounded-xl text-sm font-semibold text-gray-700 focus:ring-2 focus:ring-blue-500 outline-none transition-all shadow-sm cursor-pointer">
+                <button onclick="clearHistoryFilters()" class="bg-red-50 hover:bg-red-100 text-red-600 font-bold py-2.5 px-5 rounded-xl text-sm transition-colors border border-red-200 shadow-sm">Clear</button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-auto bg-white relative">
+            <table class="w-full text-left text-sm whitespace-nowrap min-w-max border-collapse">
+                <thead class="bg-gray-100 text-gray-500 uppercase tracking-wider text-xs font-bold sticky top-0 shadow-sm z-10">
+                    <tr>
+                        <th class="p-4 border-b border-r border-gray-200 text-center w-12">#</th>
+                        <th class="p-4 border-b border-r border-gray-200">Date & Time</th>
+                        <th class="p-4 border-b border-r border-gray-200 text-center">Token</th>
+                        <th class="p-4 border-b border-r border-gray-200">UHID</th>
+                        <th class="p-4 border-b border-r border-gray-200">Bill No</th>
+                        <th class="p-4 border-b border-r border-gray-200 w-full">Patient Name</th>
+                        <th class="p-4 border-b border-r border-gray-200">Amount</th>
+                        <th class="p-4 border-b border-gray-200 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody" class="divide-y divide-gray-100">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div class="bg-gray-50 border-t border-gray-200 p-5 flex justify-between items-center z-20">
+            <span class="text-sm font-bold text-gray-500">Showing <span id="histShowCount" class="text-blue-600 bg-blue-100 px-2 py-0.5 rounded-md">0</span> Records</span>
+            <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">Filtered Total: <span id="histTotalAmount" class="text-green-600 text-xl tracking-normal bg-green-100 px-3 py-1 rounded-lg ml-2">₹0.00</span></span>
+        </div>
+    </div>
+</div>

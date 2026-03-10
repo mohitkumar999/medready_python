@@ -1,0 +1,154 @@
+<div class="flex flex-1 overflow-hidden w-full h-full">
+    <div class="no-print w-1/2 p-6 overflow-auto border-r border-gray-300 bg-white">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-2xl font-extrabold mb-6 border-b pb-3 text-gray-800">OPD Bill Registration</h2>
+
+            <input type="hidden" id="uhid">
+
+            <div class="grid grid-cols-2 gap-5 mb-6">
+                <div class="col-span-2 flex gap-4">
+                    <div class="flex-1">
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Token No</label>
+                        <input id="tokenNo" readonly class="border border-gray-200 bg-gray-50 cursor-not-allowed p-2.5 rounded-lg w-full font-bold text-green-700 text-center shadow-inner outline-none">
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bill No</label>
+                        <input id="billNo" readonly class="border border-gray-200 bg-gray-50 cursor-not-allowed p-2.5 rounded-lg w-full font-bold text-blue-700 text-center shadow-inner outline-none">
+                    </div>
+                    <div class="flex-[2]">
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Date & Time</label>
+                        <input type="datetime-local" id="billDateTime" class="border border-gray-300 p-2.5 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none transition-all" onchange="updatePreview()">
+                    </div>
+                </div>
+                
+                <div class="col-span-2">
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Patient Name <span class="text-red-500">*</span></label>
+                    <input id="name" class="border border-gray-300 p-2.5 rounded-lg w-full font-bold text-gray-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="e.g. Rahul Kumar" oninput="updatePreview()">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Age <span class="text-red-500">*</span></label>
+                    <input id="age" type="number" class="border border-gray-300 p-2.5 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Years" oninput="updatePreview()" min="1">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Gender <span class="text-red-500">*</span></label>
+                    <select id="gender" class="border border-gray-300 p-2.5 rounded-lg w-full bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" onchange="updatePreview()">
+                        <option value="">-- Select --</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Mobile No. <span class="text-red-500">*</span></label>
+                    <input id="mobile" type="tel" maxlength="10" class="border border-gray-300 p-2.5 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="10 Digits" oninput="this.value = this.value.replace(/[^0-9]/g, ''); updatePreview()">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Guardian Name</label>
+                    <input id="guardian" class="border border-gray-300 p-2.5 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Father / Spouse" oninput="updatePreview()">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Consultant <span class="text-red-500">*</span></label>
+                    <select id="doctor" class="border border-gray-300 p-2.5 rounded-lg w-full bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" onchange="updatePreview()"><option value="">-- Select --</option></select>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Department <span class="text-red-500">*</span></label>
+                    <select id="dept" class="border border-gray-300 p-2.5 rounded-lg w-full bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" onchange="updatePreview()"><option value="">-- Select --</option></select>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 p-5 rounded-xl border border-blue-200 mb-6 shadow-sm">
+                <h3 class="font-bold text-sm mb-3 text-blue-800 uppercase tracking-wider">Add Services</h3>
+                <div class="flex gap-2 mb-3">
+                    <div class="flex-[3]">
+                        <select id="serviceName" class="border border-gray-300 p-2.5 rounded-lg w-full text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none" onchange="autoFillRate()">
+                            <option value="">-- Choose Service --</option>
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <input id="serviceQty" type="number" placeholder="Qty" value="1" class="border border-gray-300 p-2.5 rounded-lg w-full text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div class="flex-1">
+                        <input id="serviceRate" type="number" placeholder="Rate(₹)" class="border border-gray-300 p-2.5 rounded-lg w-full text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div class="flex-1">
+                        <input id="serviceDisc" type="number" placeholder="Disc(₹)" class="border border-gray-300 p-2.5 rounded-lg w-full text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <button onclick="addService()" class="bg-blue-600 text-white rounded-lg px-5 text-sm font-bold hover:bg-blue-700 transition-colors shadow">Add</button>
+                </div>
+
+                <div class="bg-white rounded-lg border border-blue-100 overflow-hidden">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-blue-100 text-blue-900 border-b border-blue-200">
+                            <tr><th class="p-2 pl-3">Service</th><th class="p-2 text-center">Qty</th><th class="p-2 text-center">Rate</th><th class="p-2 text-center">Net</th><th class="p-2 text-center">Act</th></tr>
+                        </thead>
+                        <tbody id="serviceEntryList" class="bg-white"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="validateAndProcessBill('print')" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 rounded-lg shadow-lg transition-transform transform hover:-translate-y-0.5">🖨️ Print Bill</button>
+                <button onclick="validateAndProcessBill('pdf')" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-lg transition-transform transform hover:-translate-y-0.5">📄 Download PDF</button>
+                <button onclick="resetBillFields()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-lg transition-transform transform hover:-translate-y-0.5">🔄 Next Patient</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="preview-pane w-1/2 p-6 overflow-auto">
+        <div class="bg-white shadow-lg rounded-xl p-6 flex justify-center">
+            <div id="printArea" class="print-container">
+                <div class="header">
+                    <img src="" id="pLogo" class="logo" alt="Logo" style="display:none;">
+                    <div id="pAutoLogo" class="auto-logo" style="display:none;"></div>
+                    <div class="hospitalInfo">
+                        <h1 id="pHospitalName">ARYAVART HOSPITAL</h1>
+                        <p id="pAddress1">N.H-58 Near Toll Plaza Roorkee Road</p>
+                        <p id="pAddress2">Daurala, Meerut (U.P.)</p>
+                        <p id="pPhone">PH : +91-7055218361</p>
+                    </div>
+                    <div class="qrBox"><div id="qrcode"></div></div>
+                </div>
+
+                <div class="billTitle">OPD Procedure / Cum Bill Receipt</div>
+
+                <div class="infoGrid">
+                    <div>Token No : <span id="pToken" class="font-bold text-base"></span></div>
+                    <div>Bill No : <span id="pBill"></span></div>
+                    <div>UHID : <span id="pUhid" class="font-bold"></span></div>
+                    <div>Patient Name : <span id="pName" class="font-bold"></span></div>
+                    <div>Age/Sex : <span id="pAge"></span></div>
+                    <div>Mobile : <span id="pMobile"></span></div>
+                    <div>Date & Time : <span id="date"></span></div>
+                    <div>Guardian Name : <span id="pGuardian"></span></div>
+                    <div>Department : <span id="pDept"></span></div>
+                    <div>Consultant : <span id="pDoctor"></span></div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr><th class="text-left">Services</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Discount</th><th>Net Amount</th></tr>
+                    </thead>
+                    <tbody id="pServicesTableBody"></tbody>
+                </table>
+
+                <div class="amountSection border-t border-black pt-2">
+                    Total Amount : ₹ <span id="pTotal">0.00</span><br>
+                    Total Discount : ₹ <span id="pDiscShow">0.00</span><br>
+                    <b>Received Amount : ₹ <span id="pReceived">0.00</span></b>
+                    <div class="words" id="pWords">Rupees Zero Only</div>
+                </div>
+
+                <div class="footer">
+                    <div>Received With Thanks</div>
+                    <div class="sign-box">
+                        <img id="pSignature" src="" class="signature-img" style="display:none;" alt="Signature">
+                        <div>Authorised Signatory</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

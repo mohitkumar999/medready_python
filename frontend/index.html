@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedReady Clinic Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <datalist id="doctorList"></datalist><datalist id="deptList"></datalist><datalist id="serviceList"></datalist>
+    <datalist id="todayTokens"></datalist><datalist id="medList"></datalist><datalist id="invList"></datalist> 
+    <datalist id="complaintList"></datalist><datalist id="diagnosisList"></datalist>
+
+    <aside class="w-64 bg-[#1c1c1e] text-white flex flex-col no-print shadow-2xl z-20">
+        <div class="p-6 text-center border-b border-gray-800">
+            <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400 tracking-tight">MedReady</h1>
+            <p class="text-[10px] text-gray-400 mt-1 uppercase tracking-widest font-semibold">Clinic Management</p>
+        </div>
+        
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <button onclick="navigate('dashboard')" id="nav-dashboard" class="w-full flex items-center p-3 rounded-xl text-left hover:bg-gray-800 transition-all nav-btn text-gray-300 border-l-4 border-transparent">
+                <span class="font-medium">📊 Dashboard</span>
+            </button>
+
+            <button onclick="navigate('reception_bill')" id="nav-reception_bill" class="w-full flex items-center p-3 rounded-xl text-left hover:bg-gray-800 transition-all nav-btn bg-gray-800 text-blue-400 border-l-4 border-blue-400">
+                <span class="font-medium">📝 Reception (Bill)</span>
+            </button>
+
+            <button onclick="navigate('doctor_rx')" id="nav-doctor_rx" class="w-full flex items-center p-3 rounded-xl text-left hover:bg-gray-800 transition-all nav-btn text-gray-300 border-l-4 border-transparent">
+                <span class="font-medium">🩺 Doctor (Rx)</span>
+            </button>
+
+            <button onclick="navigate('emr')" id="nav-emr" class="w-full flex items-center p-3 rounded-xl text-left hover:bg-gray-800 transition-all nav-btn text-gray-300 border-l-4 border-transparent">
+                <span class="font-medium">🏥 Patient EMR</span>
+            </button>
+
+            <button onclick="navigate('history')" id="nav-history" class="w-full flex items-center p-3 rounded-xl text-left hover:bg-gray-800 transition-all nav-btn text-gray-300 border-l-4 border-transparent">
+                <span class="font-medium">📜 History</span>
+            </button>
+
+            <button onclick="navigate('settings')" id="nav-settings" class="w-full flex items-center p-3 rounded-xl text-left hover:bg-gray-800 transition-all nav-btn text-gray-300 border-l-4 border-transparent">
+                <span class="font-medium">⚙️ Settings & Masters</span>
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-gray-800 text-center text-xs text-gray-500 font-medium">LAN Mode Active</div>
+    </aside>
+
+    <main id="app-content" class="flex-1 flex overflow-hidden relative"></main>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<div class="flex-1 overflow-auto p-6 md:p-8 bg-gray-50 w-full h-full">
+    <h2 class="text-3xl font-extrabold text-gray-800 mb-8 tracking-tight">Clinic Overview Dashboard</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-center">
+            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Today's Revenue</h3>
+            <p class="text-3xl font-extrabold text-blue-600">₹<span id="dash-revenue">0</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-center">
+            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Patients Today</h3>
+            <p class="text-3xl font-extrabold text-indigo-600"><span id="dash-patients">0</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-center">
+            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Total Monthly Revenue</h3>
+            <p class="text-3xl font-extrabold text-green-600">₹<span id="dash-monthly-revenue">0</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-center">
+            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Total Services Billed</h3>
+            <p class="text-3xl font-extrabold text-orange-500"><span id="dash-services">0</span></p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Today's Recent Patients</h3>
+        <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider text-xs font-bold border-b">
+                <tr><th class="p-4">Time</th><th class="p-4">Patient Name</th><th class="p-4">Doctor</th><th class="p-4">Amount</th></tr>
+            </thead>
+            <tbody id="dash-recent-table" class="divide-y divide-gray-100">
+                </tbody>
+        </table>
+    </div>
+</div>
